@@ -44,3 +44,41 @@ document.querySelectorAll('.omne video').forEach((video) => {
   }
 });
 
+
+// Pás referencí: pomalu jede sám, myší se dá táhnout, prstem posouvat; při najetí, tažení nebo dotyku se zastaví
+const pas = document.querySelector('.pas');
+if (pas) {
+  const rada = pas.querySelector('.pas__rada');
+  [...rada.children].forEach((el) => { const k = el.cloneNode(true); k.setAttribute('aria-hidden', 'true'); rada.appendChild(k); });
+  const n = rada.children.length / 2;
+  const pulka = () => rada.children[n].offsetLeft - rada.children[0].offsetLeft; // délka jedné sady karet
+  let stoji = false, pauzaDo = 0, tah = null, x = 0;
+  const klid = () => { pauzaDo = performance.now() + 2500; };
+  pas.addEventListener('mouseenter', () => { stoji = true; });
+  pas.addEventListener('mouseleave', () => { stoji = false; });
+  pas.addEventListener('focusin', () => { stoji = true; });
+  pas.addEventListener('focusout', () => { stoji = false; });
+  pas.addEventListener('touchstart', klid, { passive: true });
+  pas.addEventListener('wheel', klid, { passive: true });
+  pas.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    tah = { x: e.clientX, s: pas.scrollLeft }; pas.classList.add('tahne'); pas.setPointerCapture(e.pointerId);
+  });
+  pas.addEventListener('pointermove', (e) => { if (tah) pas.scrollLeft = tah.s - (e.clientX - tah.x); });
+  const pust = () => { if (tah) { tah = null; pas.classList.remove('tahne'); klid(); } };
+  pas.addEventListener('pointerup', pust); pas.addEventListener('pointercancel', pust);
+  pas.addEventListener('scroll', () => {
+    const p = pulka();
+    if (pas.scrollLeft >= p) { pas.scrollLeft -= p; if (tah) tah.s -= p; }
+    else if (pas.scrollLeft <= 0 && (tah || performance.now() < pauzaDo)) { pas.scrollLeft += p; if (tah) tah.s += p; }
+  }, { passive: true });
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let pred = performance.now();
+    const krok = (t) => {
+      const dt = Math.min(t - pred, 50); pred = t;
+      if (!stoji && !tah && t > pauzaDo) { x += dt * 0.035; if (x >= 1) { pas.scrollLeft += Math.floor(x); x -= Math.floor(x); } }
+      requestAnimationFrame(krok);
+    };
+    requestAnimationFrame(krok);
+  }
+}
