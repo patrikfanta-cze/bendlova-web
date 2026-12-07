@@ -22,6 +22,8 @@ h1, h2 { font-family: var(--slab); font-weight: 400; letter-spacing: -.024em; li
 h1 { font-size: clamp(44px, 6vw, 88px); }
 h2 { font-size: clamp(36px, 4.6vw, 68px); }
 p { margin: 0 0 1em; }
+p, li, figcaption { text-wrap: pretty; }
+h1, h2, h3, blockquote, .lead, .reference__lead { text-wrap: balance; }
 .wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 32px; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 12px; top: 12px; z-index: 99; background: #fff; padding: 8px 12px; }
@@ -114,7 +116,7 @@ a.cislo:hover { transform: translateY(-2px); }
 .cislo u { display: inline-block; margin-top: 10px; font-weight: 600; font-size: 15px; color: var(--olive); text-underline-offset: 3px; }
 
 /* Reference – jedoucí pás */
-.ref-hlava { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-top: 72px; }
+.ref-hlava { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; margin-top: 72px; }
 .ref-hlava h2 { font-size: clamp(30px, 3.4vw, 48px); margin: 0; }
 .ref-hlava a { font-weight: 600; color: var(--olive); }
 .pas { overflow-x: auto; scrollbar-width: none; cursor: grab; margin-top: 28px; padding: 4px 0 8px; -webkit-overflow-scrolling: touch; }
@@ -128,8 +130,9 @@ a.cislo:hover { transform: translateY(-2px); }
 /* Stránka O mně */
 .omne--stranka { padding: 72px 0 96px; }
 .omne--stranka h1 { font-size: clamp(40px, 5vw, 72px); }
-.reference { padding: 0 0 112px; }
-.reference__lead { font-size: 19px; color: var(--muted); max-width: 34em; }
+.reference { padding: 0 0 112px; text-align: center; }
+.reference .ref { text-align: left; }
+.reference__lead { font-size: 19px; color: var(--muted); max-width: 34em; margin-inline: auto; }
 .reference__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 40px 0 32px; }
 .reference__grid .ref { width: auto; }
 .kontakt__inner .btn { margin-top: 8px; }
