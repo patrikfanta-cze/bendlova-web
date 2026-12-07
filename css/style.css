@@ -94,7 +94,7 @@ p { margin: 0 0 1em; }
 .postup ol li::before { content: counter(krok); font-family: var(--slab); font-size: 26px; line-height: 1.1; color: var(--olive); }
 .extras { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 10px; font-size: 18px; color: var(--muted); }
 .foto-partner { display: inline-block; vertical-align: middle; }
-.foto-partner img { height: 22px; width: auto; filter: brightness(0); opacity: .85; }
+.foto-partner img { height: 26px; width: auto; filter: brightness(0); opacity: .85; }
 .extras b { color: var(--ink); }
 
 /* O mně */
@@ -168,9 +168,12 @@ a.cislo:hover { transform: translateY(-2px); }
   body { font-size: 16px; }
   .wrap { padding: 0 20px; }
   .brand { font-size: 21px; }
-  .brand-wrap { gap: 10px; }
-  .brand-mm { padding-left: 10px; }
-  .brand-mm img { height: 26px; }
+  .brand { font-size: 19px; white-space: nowrap; }
+  .brand-wrap { gap: 8px; }
+  .brand-mm { padding-left: 8px; }
+  .brand-mm img { height: 22px; }
+  .top__inner { gap: 8px; }
+  .top__nav .top__cta { padding: 9px 12px; font-size: 14px; white-space: nowrap; }
   .hero__btns .btn { flex: 1 1 100%; }
   .form { padding: 22px; }
   .form__two { grid-template-columns: 1fr; gap: 0; }
