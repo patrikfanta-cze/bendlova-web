@@ -1,6 +1,6 @@
 :root {
-  --bg: #a6b3bc;
-  --surface: #b2bdc5;
+  --bg: #efe7da;
+  --surface: #e6dccb;
   --paper: #eef0ec;
   --ink: #1c1c1c;
   --muted: #33403b;
@@ -37,9 +37,12 @@ p { margin: 0 0 1em; }
 .btn--line:hover { background: var(--ink); color: var(--paper); }
 
 /* Hlavička */
-.top { position: sticky; top: 0; z-index: 20; background: rgba(166, 179, 188, .94); backdrop-filter: blur(6px); }
+.top { position: sticky; top: 0; z-index: 20; background: rgba(239, 231, 218, .94); backdrop-filter: blur(6px); }
 .top__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
+.brand-wrap { display: flex; align-items: center; gap: 14px; }
 .brand { font-family: var(--slab); font-size: 24px; text-decoration: none; }
+.brand-mm { display: block; padding-left: 14px; border-left: 1px solid var(--line); }
+.brand-mm img { height: 34px; width: auto; }
 .top__nav { display: flex; align-items: center; gap: 28px; font-weight: 500; }
 .top__nav a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .25s; }
 .top__nav a:hover { background-size: 100% 1.5px; }
@@ -89,15 +92,34 @@ p { margin: 0 0 1em; }
 .postup ol { list-style: none; margin: 0; padding: 0; counter-reset: krok; }
 .postup ol li { counter-increment: krok; display: grid; grid-template-columns: 48px 1fr; padding: 14px 0; border-top: 1px solid var(--line); font-size: 18px; }
 .postup ol li::before { content: counter(krok); font-family: var(--slab); font-size: 26px; line-height: 1.1; color: var(--olive); }
-.extras { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 8px; font-size: 15px; color: var(--muted); }
+.extras { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 10px; font-size: 18px; color: var(--muted); }
+.foto-partner { display: inline-block; vertical-align: middle; }
+.foto-partner img { height: 22px; width: auto; filter: brightness(0); opacity: .85; }
 .extras b { color: var(--ink); }
 
 /* O mně */
 .omne { padding: 112px 0; }
 .omne__inner { display: grid; grid-template-columns: 380px 1fr; gap: 72px; align-items: center; }
-.omne video { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 50%; background: #c9cbd0; }
+.omne__foto { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 50%; background: var(--surface); }
 .omne p { font-size: 18px; max-width: 34em; color: var(--muted); }
 .omne .btn { margin-top: 8px; }
+
+/* Čísla */
+.cisla { padding: 8px 0 72px; }
+.cisla__inner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cislo { display: block; background: var(--paper); border-radius: 16px; padding: 26px 28px; text-decoration: none; transition: transform .15s; }
+a.cislo:hover { transform: translateY(-2px); }
+.cislo b { display: block; font-family: var(--slab); font-weight: 400; font-size: clamp(38px, 4vw, 56px); line-height: 1; color: var(--olive); margin-bottom: 8px; }
+.cislo span { display: block; font-size: 17px; }
+.cislo u { display: inline-block; margin-top: 10px; font-weight: 600; font-size: 15px; color: var(--olive); text-underline-offset: 3px; }
+
+/* Reference */
+.reference { padding: 112px 0; }
+.reference__lead { font-size: 19px; color: var(--muted); max-width: 34em; }
+.reference__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 40px 0 32px; }
+.ref { margin: 0; background: var(--paper); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+.ref blockquote { margin: 0; font-family: var(--slab); font-size: 22px; line-height: 1.3; }
+.ref figcaption { font-size: 15px; color: var(--muted); font-weight: 500; }
 
 /* Kontakt */
 .kontakt { background: var(--paper); padding: 104px 0; }
@@ -113,6 +135,7 @@ p { margin: 0 0 1em; }
 .foot { background: var(--olive-deep); color: var(--on-olive); padding: 36px 0; font-size: 14px; }
 .foot a { color: #fff; }
 .foot p { margin: 0 0 .5em; }
+.foot__partner img { display: inline-block; height: 20px; width: auto; vertical-align: middle; margin-left: 6px; }
 
 /* Právní stránky */
 .legal { padding: 56px 0 96px; }
@@ -136,12 +159,18 @@ p { margin: 0 0 1em; }
   .postup { min-height: 0; }
   .postup__pic { aspect-ratio: 4 / 3; }
   .postup__txt { padding: 64px 20px; }
-  .omne video { max-width: 280px; }
+  .omne__foto { max-width: 280px; }
+  .cisla__inner, .reference__grid { grid-template-columns: 1fr; }
+  .reference { padding: 72px 0; }
+  .cisla { padding-bottom: 48px; }
 }
 @media (max-width: 480px) {
   body { font-size: 16px; }
   .wrap { padding: 0 20px; }
   .brand { font-size: 21px; }
+  .brand-wrap { gap: 10px; }
+  .brand-mm { padding-left: 10px; }
+  .brand-mm img { height: 26px; }
   .hero__btns .btn { flex: 1 1 100%; }
   .form { padding: 22px; }
   .form__two { grid-template-columns: 1fr; gap: 0; }
