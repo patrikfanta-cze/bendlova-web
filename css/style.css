@@ -155,6 +155,7 @@ a.cislo:hover { transform: translateY(-2px); }
 .foot { background: var(--olive-deep); color: var(--on-olive); padding: 36px 0; font-size: 14px; }
 .foot a { color: #fff; }
 .foot p { margin: 0 0 .5em; }
+.foot p:last-child { text-align: right; margin-bottom: 0; }
 .foot__partner img { display: inline-block; height: 20px; width: auto; vertical-align: middle; margin-left: 6px; }
 
 /* Právní stránky */
