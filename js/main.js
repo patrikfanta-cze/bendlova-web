@@ -36,6 +36,41 @@ if (form) {
   });
 }
 
+// Formulář náboru (stránka nabor.html): stejný server, jiný text zprávy
+const formN = document.getElementById('form-nabor');
+if (formN) {
+  const nactenoN = Date.now();
+  formN.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = formN.querySelector('.form__msg');
+    const tlacitko = formN.querySelector('button[type="submit"]');
+    if (!formN.checkValidity()) {
+      msg.textContent = 'Vyplň prosím jméno a telefon a potvrď řidičský průkaz a zpracování údajů.';
+      msg.className = 'form__msg form__msg--err';
+      formN.querySelector(':invalid').focus();
+      return;
+    }
+    const data = {
+      'Typ zprávy': 'NÁBOR – zájem o práci makléře', 'Jméno': formN.jmeno.value, 'Telefon': formN.telefon.value,
+      'E-mail': formN.email.value, 'O sobě': formN.poznamka.value, 'Řidičský průkaz B': 'ano',
+      _hp: formN.web.value, _t: nactenoN, _stranka: location.href
+    };
+    tlacitko.disabled = true;
+    msg.textContent = 'Odesílám…'; msg.className = 'form__msg';
+    try {
+      const res = await fetch(FORMULAR_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const odp = await res.json().catch(() => ({}));
+      if (!res.ok || !odp.ok) throw new Error(odp.chyba || 'chyba');
+      formN.reset();
+      msg.textContent = 'Děkuji, zpráva dorazila. Ozvu se ti.';
+      msg.className = 'form__msg form__msg--ok';
+    } catch (err) {
+      msg.textContent = (err.message && err.message !== 'chyba' && err.message !== 'Failed to fetch' ? err.message + ' ' : 'Odeslání se nepovedlo. ') + 'Zavolej prosím na 724 521 956.';
+      msg.className = 'form__msg form__msg--err';
+    } finally { tlacitko.disabled = false; }
+  });
+}
+
 // Video v sekci O mně: při omezení animací zastavit na prvním snímku
 document.querySelectorAll('.omne video').forEach((video) => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
